@@ -33,6 +33,13 @@ JVM target: Java 11. Kotlin 2.4.10, AGP 9.4.1 (Gradle 9.6.0). Min SDK: 26. Targe
 
 Release signing reads from `keystore.properties` at the repo root; if absent, the release build runs unsigned (no signingConfig). Release builds run R8: `isMinifyEnabled = true` and `isShrinkResources = true`, with `proguard-android-optimize.txt` plus `proguard-rules.pro`. The deobfuscation mapping lands in `app/build/outputs/mapping/release/mapping.txt`.
 
+## Play Store screenshots
+
+Phone screenshots are taken on a real device with a **temporary** debug package
+(`applicationIdSuffix = ".screenshots"`), then the temporary code is discarded. Spec,
+device prep (including **WQHD+/QHD** on S22 Ultra), demo accounts, and pitfalls:
+`docs/SCREENSHOTS.md`. Do not commit screenshot-mode code to `main`.
+
 ## Architecture
 
 Android port of an iOS TOTP authenticator. Layers are intentionally mirrored after the iOS app — screen names, service names, and storage keys match their Swift counterparts.
